@@ -1,0 +1,47 @@
+{
+  "project": "llm-credit-refinancing",
+  "status": "specification_only",
+  "seed": 20261222,
+  "python_target": [
+    "3.11",
+    "3.12"
+  ],
+  "unit_of_analysis": "BDC-borrower-instrument-report-date with a linked term-history table",
+  "scope": "Pilot five BDCs over eight quarters; retain a clearly defined subset of debt instruments with comparable rate conventions and known principal. Extend only after full contract-term coverage is measured.",
+  "primary_outcome": "Observed change in disclosed cash coupon following changes in the relevant benchmark rate, conditional on known reset conventions",
+  "data": {
+    "raw_dir": "data/raw",
+    "processed_dir": "data/processed",
+    "cache_dir": "data/cache",
+    "source_manifest_required": true,
+    "allow_synthetic_as_empirical": false
+  },
+  "llm": {
+    "enabled": false,
+    "provider": null,
+    "model_id": null,
+    "model_revision": null,
+    "prompt_path": "prompts/extract.md",
+    "schema_path": "schemas/annotation.schema.json",
+    "max_paid_budget_usd": 0,
+    "max_requests": 0,
+    "max_retries": 2,
+    "allow_unvalidated_outputs": false
+  },
+  "acquisition": {
+    "network_enabled": false,
+    "max_requests_per_second": 2,
+    "timeout_seconds": 30,
+    "user_agent_env": "SEC_USER_AGENT"
+  },
+  "evaluation": {
+    "gold_standard_required": true,
+    "human_double_coding_required": true,
+    "split_unit": "project_specific_entity_and_time",
+    "model_training_leakage_audit_required": true
+  },
+  "publication": {
+    "findings_available": false,
+    "causal_claim_authorized_by_design": false
+  }
+}
